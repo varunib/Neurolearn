@@ -1192,8 +1192,8 @@ body {
       <!-- API config banner -->
       <div class="api-banner" id="api-banner" style="display:none">
         ⚙️ Backend URL:
-        <input type="text" id="api-url-input" value="https://neurolearn-ai-pppi.onrender.com" placeholder="https://your-app.onrender.com" />
-        <span style="opacity:0.7">Connected to Render backend</span>
+        <input type="text" id="api-url-input" value="http://127.0.0.1:8000" placeholder="http://127.0.0.1:8000" />
+        <span style="opacity:0.7">Connected to local backend</span>
       </div>
 
       <!-- Wake-up banner (shown on first load) -->
@@ -1517,11 +1517,12 @@ let stats = { rounds: 0, score: 0, weak: 0, reteach: 0 };
 // API HELPER
 // ═══════════════════════════════════════════════
 // Environment-based API URL configuration
-// Change `useLocalBackend` to true when testing the Python backend locally on your computer.
-const useLocalBackend = false; 
+// Use the local Python backend by default when testing locally.
+const useLocalBackend = true;
+const DEFAULT_BACKEND = 'https://neurolearn-ai-pppi.onrender.com';
 const API_BASE = useLocalBackend 
   ? 'http://127.0.0.1:8000' 
-  : 'https://neurolearn-ai-pppi.onrender.com';
+  : DEFAULT_BACKEND;
 
 function apiBase() {
   return API_BASE;
@@ -1566,7 +1567,7 @@ async function api(path, body = null, timeoutMs = 90000) {
     document.getElementById('wakeup-spinner').style.display = 'none';
     setTimeout(() => banner.style.display = 'none', 2000);
   } catch {
-    msg.textContent = 'Backend unreachable — check https://neurolearn-ai-pppi.onrender.com';
+    msg.textContent = `Backend unreachable — check ${API_BASE}`;
     banner.style.background = 'rgba(255,107,129,0.08)';
     banner.style.borderColor = 'rgba(255,107,129,0.3)';
     banner.style.color = 'var(--rose)';
